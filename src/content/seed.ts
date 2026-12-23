@@ -285,7 +285,7 @@ export const SEED_LISTINGS: ListingItem[] = [
   },
   {
     type: 'gastro',
-    slug: 'penzion-rojas',
+    slug: 'penzion-rojas-restauracia',
     name: 'Penzión Rojas – Reštaurácia',
     categoryTag: { sk: 'Domáca kuchyňa', en: 'Home-style dining' },
     shortDesc: {
@@ -548,7 +548,7 @@ export const SEED_MEDIA: MediaItem[] = [
       en: 'Mýto Oktoberfest beneath Ďumbier 2026',
     },
     eventSlug: 'mytnansky-oktoberfest-2026',
-    url: 'https://mytozije.sk/data/uploads/VID_20261020_140555_144.mp4',
+    url: '/api/media/videos/VID_20261020_140555_144.mp4',
     posterUrl: '/images/events-community.webp',
     alt: {
       sk: 'Video zostrih z Mýtňanského Oktoberfestu 2026 v Mýte pod Ďumbierom',
@@ -564,7 +564,7 @@ export const SEED_MEDIA: MediaItem[] = [
       en: 'Mýto Punch Mile 2025',
     },
     eventSlug: 'mytnanska-puncova-mila-2025',
-    url: 'https://mytozije.sk/data/uploads/VID_20261021_123541_799.mp4',
+    url: '/api/media/videos/VID_20261021_123541_799.mp4',
     posterUrl: '/images/hero-myto.webp',
     alt: {
       sk: 'Video zostrih z Mýtňanskej punčovej míle 2025',

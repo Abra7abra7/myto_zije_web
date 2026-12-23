@@ -1,4 +1,7 @@
-import { DEFAULT_SETTINGS, ROUTES, UI_COPY } from '@/content/site';
+'use client';
+
+import { ROUTES, UI_COPY } from '@/content/site';
+import { useLiveCmsSnapshot } from '@/lib/cms-client';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import type { Locale } from '@/content/types';
 
@@ -8,6 +11,8 @@ interface PrivacyViewProps {
 
 export function PrivacyView({ locale }: PrivacyViewProps) {
   const copy = UI_COPY[locale];
+  const { snapshot } = useLiveCmsSnapshot();
+  const { settings } = snapshot;
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -32,9 +37,35 @@ export function PrivacyView({ locale }: PrivacyViewProps) {
           </h2>
           <p className="mt-2">
             {locale === 'sk'
-              ? `Komunitný portál Mýto žije (${DEFAULT_SETTINGS.email}) spracúva osobné údaje výhradne v súlade s nariadením GDPR (EÚ) 2016/679 a zákonom č. 18/2018 Z. z. o ochrane osobných údajov.`
-              : `The Mýto Lives community portal (${DEFAULT_SETTINGS.email}) processes personal data strictly in compliance with EU GDPR (2016/679) and the Slovak Data Protection Act No. 18/2018 Coll.`}
+              ? `Komunitný portál Mýto žije (${settings.email}) spracúva osobné údaje výhradne v súlade s nariadením GDPR (EÚ) 2016/679 a zákonom č. 18/2018 Z. z. o ochrane osobných údajov.`
+              : `The Mýto Lives community portal (${settings.email}) processes personal data strictly in compliance with EU GDPR (2016/679) and the Slovak Data Protection Act No. 18/2018 Coll.`}
           </p>
+          {settings.legalName && (
+            <dl className="mt-4 rounded-2xl bg-stone-100 p-4 text-sm text-pine-950">
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="font-semibold">{locale === 'sk' ? 'Prevádzkovateľ:' : 'Operator:'}</dt>
+                <dd>{settings.legalName}</dd>
+              </div>
+              {settings.legalAddress && (
+                <div className="mt-1 flex flex-wrap gap-x-2">
+                  <dt className="font-semibold">{locale === 'sk' ? 'Sídlo:' : 'Registered address:'}</dt>
+                  <dd>{settings.legalAddress}</dd>
+                </div>
+              )}
+              {settings.legalIco && (
+                <div className="mt-1 flex flex-wrap gap-x-2">
+                  <dt className="font-semibold">{locale === 'sk' ? 'IČO:' : 'Company ID (IČO):'}</dt>
+                  <dd className="font-mono">{settings.legalIco}</dd>
+                </div>
+              )}
+              {settings.legalRegNo && (
+                <div className="mt-1 flex flex-wrap gap-x-2">
+                  <dt className="font-semibold">{locale === 'sk' ? 'Registrácia:' : 'Registration No.:'}</dt>
+                  <dd className="font-mono">{settings.legalRegNo}</dd>
+                </div>
+              )}
+            </dl>
+          )}
         </section>
 
         <section>
@@ -85,8 +116,8 @@ export function PrivacyView({ locale }: PrivacyViewProps) {
           </h2>
           <p className="mt-2">
             {locale === 'sk'
-              ? `Máte právo požadovať prístup k svojim údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a namietať proti spracúvaniu e-mailom na ${DEFAULT_SETTINGS.email}. Dozorným orgánom je Úrad na ochranu osobných údajov SR (dataprotection.gov.sk).`
-              : `You have the right to request access, rectification, erasure, restriction, portability or object to processing by emailing ${DEFAULT_SETTINGS.email}. The supervisory authority in Slovakia is the Office for Personal Data Protection (dataprotection.gov.sk).`}
+              ? `Máte právo požadovať prístup k svojim údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a namietať proti spracúvaniu e-mailom na ${settings.email}. Dozorným orgánom je Úrad na ochranu osobných údajov SR (dataprotection.gov.sk).`
+              : `You have the right to request access, rectification, erasure, restriction, portability or object to processing by emailing ${settings.email}. The supervisory authority in Slovakia is the Office for Personal Data Protection (dataprotection.gov.sk).`}
           </p>
         </section>
       </div>

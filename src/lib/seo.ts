@@ -292,7 +292,7 @@ export function videoNode(media: MediaItem, locale: Locale) {
     name: media.title[locale],
     description: media.alt[locale],
     thumbnailUrl: [absoluteUrl(media.posterUrl || '/images/events-community.webp')],
-    contentUrl: media.url,
+    contentUrl: media.url.startsWith('http') ? media.url : absoluteUrl(media.url),
     uploadDate: '2026-10-21T12:00:00+02:00',
   };
 }

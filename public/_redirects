@@ -17,8 +17,12 @@
 /webkamery-jasna/               /webkamery/                                   301
 /test-kamera-stream             /webkamery/                                   301
 /test-kamera-stream/            /webkamery/                                   301
-/penzion-rojas-1                /gastro/penzion-rojas/                        301
-/penzion-rojas-1/               /gastro/penzion-rojas/                        301
+/penzion-rojas-1                /gastro/penzion-rojas-restauracia/            301
+/penzion-rojas-1/               /gastro/penzion-rojas-restauracia/            301
+/gastro/penzion-rojas           /gastro/penzion-rojas-restauracia/            301
+/gastro/penzion-rojas/          /gastro/penzion-rojas-restauracia/            301
+/en/gastronomy/penzion-rojas    /en/gastronomy/penzion-rojas-restauracia/     301
+/en/gastronomy/penzion-rojas/   /en/gastronomy/penzion-rojas-restauracia/     301
 /villa-dumbierka                /ubytovanie/villa-dumbierka/                  301
 /penzion-liezky                 /ubytovanie/penzion-liezky/                   301
 /penzion-encian                 /ubytovanie/penzion-encian/                   301
