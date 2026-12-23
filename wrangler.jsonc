@@ -14,7 +14,8 @@
   "r2_buckets": [
     {
       "binding": "MEDIA",
-      "bucket_name": "mytozije-media"
+      "bucket_name": "mytozije-media",
+      "jurisdiction": "eu"
     }
   ]
 }
