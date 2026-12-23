@@ -195,7 +195,7 @@ export function NewsletterSignup({ locale }: NewsletterSignupProps) {
             </div>
           </div>
 
-          <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 lg:col-span-6" noValidate>
+          <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 lg:col-span-6">
             {/* Honeypot */}
             <div className="sr-only" aria-hidden="true">
               <label htmlFor={`nl-website-${locale}`}>Website</label>
@@ -216,6 +216,7 @@ export function NewsletterSignup({ locale }: NewsletterSignupProps) {
               <input
                 id={`nl-email-${locale}`}
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}

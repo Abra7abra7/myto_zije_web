@@ -22,15 +22,30 @@ export function buildMetadata(input: SeoInput): Metadata {
   const currentPath = input.locale === 'sk' ? input.skPath : input.enPath;
   const canonical = absoluteUrl(currentPath);
   const ogImage = absoluteUrl(input.image || '/images/og-preview.jpg');
-  const suffix =
+  const suffixes =
     input.locale === 'sk'
-      ? ' Podujatia, tipy, ubytovanie a informácie pre návštevníkov Mýta pod Ďumbierom v Nízkych Tatrách.'
-      : ' Events, local tips, stays and live mountain updates for Mýto pod Ďumbierom in the Low Tatras.';
+      ? [
+          ' Podujatia, tipy, ubytovanie a informácie pre návštevníkov Mýta pod Ďumbierom v Nízkych Tatrách.',
+          ' Aktuálne informácie, podujatia a tipy pre návštevníkov Mýta pod Ďumbierom.',
+          ' Mýto pod Ďumbierom, Horehronie a Nízke Tatry.',
+          ' Mýto pod Ďumbierom, Nízke Tatry.',
+        ]
+      : [
+          ' Events, local tips, stays and live mountain updates for Mýto pod Ďumbierom in the Low Tatras.',
+          ' Events, local tips and visitor info for Mýto pod Ďumbierom, Slovakia.',
+          ' Mýto pod Ďumbierom, Low Tatras.',
+        ];
   const base = input.description.trim();
-  const withSuffix =
-    base.length < 120 && base.length + suffix.length <= 158
-      ? `${base}${suffix}`
-      : base;
+  const baseNormalized = /[.!?]$/.test(base) ? base : `${base}.`;
+  let withSuffix = base;
+  if (base.length < 120) {
+    const fitting = suffixes.find(
+      (s) => baseNormalized.length + s.length >= 120 && baseNormalized.length + s.length <= 158,
+    );
+    const fallback = suffixes.find((s) => baseNormalized.length + s.length <= 158);
+    if (fitting) withSuffix = `${baseNormalized}${fitting}`;
+    else if (fallback) withSuffix = `${baseNormalized}${fallback}`;
+  }
   const description =
     withSuffix.length <= 158
       ? withSuffix
