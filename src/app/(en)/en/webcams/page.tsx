@@ -3,9 +3,9 @@ import { buildBaseGraph, buildMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { WebcamsView } from '@/components/pages/WebcamsView';
 
-const title = 'Live Webcams — Jasná & Chopok (17 streams)';
+const title = 'Live Webcams — Mýto pod Ďumbierom, MÝTO SKI & Jasná';
 const description =
-  'Watch 17 live HLS webcams across Jasná and Chopok in Slovakia, including Krupová, Srdiečko and Kosodrevina closest to Mýto pod Ďumbierom.';
+  'Watch live slope webcams from MÝTO SKI & BIKE in Mýto pod Ďumbierom plus 17 HLS streams across Jasná and Chopok including Krupová and Srdiečko.';
 
 export const metadata = buildMetadata({
   title,

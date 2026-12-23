@@ -81,7 +81,7 @@ export function SiteFooter({ locale }: SiteFooterProps) {
               <li><Link href={ROUTES.accommodation[locale]} className="hover:text-lime-brand transition-colors">{locale === 'sk' ? 'Ubytovanie' : 'Accommodation'}</Link></li>
               <li><Link href={ROUTES.gastro[locale]} className="hover:text-lime-brand transition-colors">{locale === 'sk' ? 'Gastro & kaviarne' : 'Eat & Drink'}</Link></li>
               <li><Link href={ROUTES.services[locale]} className="hover:text-lime-brand transition-colors">{locale === 'sk' ? 'Služby & Ski/Bike' : 'Services & Ski/Bike'}</Link></li>
-              <li><Link href={ROUTES.webcams[locale]} className="hover:text-lime-brand transition-colors">{locale === 'sk' ? 'Webkamery Jasná' : 'Jasná webcams'}</Link></li>
+              <li><Link href={ROUTES.webcams[locale]} className="hover:text-lime-brand transition-colors">{locale === 'sk' ? 'Webkamery Mýto & Jasná' : 'Mýto & Jasná webcams'}</Link></li>
             </ul>
           </nav>
 

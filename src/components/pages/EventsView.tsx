@@ -8,6 +8,7 @@ import { useLiveCmsSnapshot } from '@/lib/cms-client';
 import { formatEventDate, formatShortDate } from '@/lib/format';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { EventsCalendar } from '@/components/EventsCalendar';
+import { NewsletterSignup } from '@/components/NewsletterSignup';
 import type { Locale } from '@/content/types';
 
 interface EventsViewProps {
@@ -130,6 +131,10 @@ export function EventsView({ locale }: EventsViewProps) {
             <EventsCalendar events={snapshot.events} locale={locale} />
           </div>
         </aside>
+      </div>
+
+      <div className="mt-8">
+        <NewsletterSignup locale={locale} />
       </div>
     </div>
   );

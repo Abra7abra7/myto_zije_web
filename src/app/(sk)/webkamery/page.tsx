@@ -3,9 +3,9 @@ import { buildBaseGraph, buildMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { WebcamsView } from '@/components/pages/WebcamsView';
 
-const title = 'Živé webkamery Jasná a Chopok (17 kamier)';
+const title = 'Živé webkamery — Mýto pod Ďumbierom, MÝTO SKI & Jasná';
 const description =
-  'Sledujte 17 živých HLS webkamier zo strediska Jasná a Chopok vrátane južnej strany nad Mýtom pod Ďumbierom: Krupová, Srdiečko a Kosodrevina.';
+  'Sledujte živé webkamery zo svahu MÝTO SKI & BIKE v Mýte pod Ďumbierom a 17 HLS kamier zo strediska Jasná a Chopok (Krupová, Srdiečko, Kosodrevina).';
 
 export const metadata = buildMetadata({
   title,

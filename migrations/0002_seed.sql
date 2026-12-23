@@ -20,6 +20,8 @@ INSERT OR IGNORE INTO listings (type, slug, name, category_tag_sk, category_tag_
   ('service', 'salon-tatiana', 'Salón Tatiana', 'Krása & starostlivosť', 'Beauty salon', 'Lokálne kadernícke a kozmetické služby v Mýte pod Ďumbierom.', 'Local hair & beauty care services in Mýto pod Ďumbierom.', 'Individuálna starostlivosť a príjemné prostredie priamo v obci Mýto pod Ďumbierom.', 'Personalized hair and beauty appointments in the centre of the village.', '+421 915 262 332', 'tatiana.chramcova@gmail.com', NULL, NULL, 'https://www.facebook.com/profile.php?id=61583698633043', NULL, NULL, '/images/services-ski-bike.webp', 48.8537, 19.6330, 0, 'published', 40);
 
 INSERT OR IGNORE INTO webcams (slug, name_sk, name_en, elevation_m, side, stream_url, featured, enabled, sort_order) VALUES
+  ('myto-ski-horna-stanica', 'MÝTO SKI & BIKE — Horná stanica lanovky', 'MÝTO SKI & BIKE — Upper Lift Station', 898, 'myto', 'https://app.tsslive.eu/embed/969bb551-9f3d-4719-8c66-5a5a6773db78', 1, 1, 1),
+  ('myto-ski-svah-dolna', 'MÝTO SKI & BIKE — Zjazdovka / Dolná stanica', 'MÝTO SKI & BIKE — Ski Slope / Base Station', 598, 'myto', 'https://www.kopeczabavy.sk/sk/live-kamera', 1, 1, 2),
   ('krupova', 'Krupová', 'Krupová', 1084, 'south', 'https://stream.profi-net.sk/tmr/STREAM39.stream/playlist.m3u8', 1, 1, 10),
   ('srdiecko', 'Srdiečko', 'Srdiečko', 1210, 'south', 'https://stream.profi-net.sk/tmr/STREAM22.stream/playlist.m3u8', 1, 1, 20),
   ('kosodrevina', 'Kosodrevina', 'Kosodrevina', 1488, 'south', 'https://stream.profi-net.sk/tmr/STREAM21.stream/playlist.m3u8', 1, 1, 30),

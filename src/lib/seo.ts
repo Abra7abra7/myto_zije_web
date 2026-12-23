@@ -26,14 +26,15 @@ export function buildMetadata(input: SeoInput): Metadata {
     input.locale === 'sk'
       ? ' Podujatia, tipy, ubytovanie a informácie pre návštevníkov Mýta pod Ďumbierom v Nízkych Tatrách.'
       : ' Events, local tips, stays and live mountain updates for Mýto pod Ďumbierom in the Low Tatras.';
-  const rawDesc =
-    input.description.trim().length >= 120
-      ? input.description.trim()
-      : `${input.description.trim()}${suffix}`.trim();
+  const base = input.description.trim();
+  const withSuffix =
+    base.length < 120 && base.length + suffix.length <= 158
+      ? `${base}${suffix}`
+      : base;
   const description =
-    rawDesc.length <= 158
-      ? rawDesc
-      : `${rawDesc.slice(0, 155).replace(/\s+\S*$/, '')}…`;
+    withSuffix.length <= 158
+      ? withSuffix
+      : `${withSuffix.slice(0, 157).replace(/\s+\S*$/, '').replace(/[.,;:\-–]+$/, '')}.`;
 
   return {
     title: input.title,

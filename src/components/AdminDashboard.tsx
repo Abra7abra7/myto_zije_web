@@ -9,6 +9,7 @@ import {
   Download,
   ExternalLink,
   Image as ImageIcon,
+  Mail,
   Newspaper,
   Plus,
   RefreshCw,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { INITIAL_CMS_SNAPSHOT } from '@/content/seed';
 import { LOCAL_REG_KEY, readLocalCmsSnapshot, writeLocalCmsSnapshot } from '@/lib/cms-client';
+import { LOCAL_NEWSLETTER_KEY } from '@/components/NewsletterSignup';
 import { csvEscape } from '@/lib/format';
 import type {
   CmsSnapshot,
@@ -29,9 +31,21 @@ import type {
   ListingItem,
   MediaItem,
   NewsItem,
+  WebcamItem,
+  WebcamSide,
 } from '@/content/types';
 
-type Tab = 'events' | 'registrations' | 'listings' | 'news' | 'media' | 'webcams' | 'settings';
+type Tab = 'events' | 'registrations' | 'newsletter' | 'listings' | 'news' | 'media' | 'webcams' | 'settings';
+
+interface NewsletterRecord {
+  id: string | number;
+  email: string;
+  locale: string;
+  topics: string;
+  consentAt: string;
+  status: string;
+  createdAt: string;
+}
 
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
@@ -50,6 +64,7 @@ export function AdminDashboard() {
   const [tab, setTab] = useState<Tab>('events');
   const [snapshot, setSnapshot] = useState<CmsSnapshot>(INITIAL_CMS_SNAPSHOT);
   const [registrations, setRegistrations] = useState<EventRegistrationRecord[]>([]);
+  const [subscribers, setSubscribers] = useState<NewsletterRecord[]>([]);
   const [mode, setMode] = useState<'local-demo' | 'cloudflare-d1'>('local-demo');
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [syncing, setSyncing] = useState(false);
@@ -87,6 +102,13 @@ export function AdminDashboard() {
   const [newMediaUrl, setNewMediaUrl] = useState('');
   const [newMediaPosterUrl, setNewMediaPosterUrl] = useState('');
 
+  // Quick add webcam state
+  const [newCamNameSk, setNewCamNameSk] = useState('');
+  const [newCamNameEn, setNewCamNameEn] = useState('');
+  const [newCamElevation, setNewCamElevation] = useState('626');
+  const [newCamSide, setNewCamSide] = useState<WebcamSide>('myto');
+  const [newCamUrl, setNewCamUrl] = useState('');
+
   useEffect(() => {
     let active = true;
     const hydrate = async () => {
@@ -97,6 +119,12 @@ export function AdminDashboard() {
       try {
         const localRegs = JSON.parse(window.localStorage.getItem(LOCAL_REG_KEY) || '[]') as EventRegistrationRecord[];
         if (active) setRegistrations(localRegs);
+      } catch {
+        // ignore storage restrictions
+      }
+      try {
+        const localNl = JSON.parse(window.localStorage.getItem(LOCAL_NEWSLETTER_KEY) || '[]') as NewsletterRecord[];
+        if (active) setSubscribers(localNl);
       } catch {
         // ignore storage restrictions
       }
@@ -116,6 +144,11 @@ export function AdminDashboard() {
           if (regRes.ok && regRes.headers.get('content-type')?.includes('application/json')) {
             const remoteRegs = (await regRes.json()) as { items?: EventRegistrationRecord[] };
             if (active && Array.isArray(remoteRegs.items)) setRegistrations(remoteRegs.items);
+          }
+          const nlRes = await fetch('/api/admin/newsletter');
+          if (nlRes.ok && nlRes.headers.get('content-type')?.includes('application/json')) {
+            const remoteNl = (await nlRes.json()) as { items?: NewsletterRecord[] };
+            if (active && Array.isArray(remoteNl.items)) setSubscribers(remoteNl.items);
           }
         } catch {
           // stay in local-demo fallback
@@ -386,13 +419,55 @@ export function AdminDashboard() {
     URL.revokeObjectURL(url);
   };
 
+  const addWebcam = async () => {
+    if (!newCamNameSk.trim() || !newCamUrl.trim()) {
+      flash('Vyplňte názov a URL streamu/embedu kamery.', 'error');
+      return;
+    }
+    const cam: WebcamItem = {
+      slug: slugify(newCamNameSk, 'kamera'),
+      name: { sk: newCamNameSk.trim(), en: newCamNameEn.trim() || newCamNameSk.trim() },
+      elevationM: Math.max(0, Number.parseInt(newCamElevation, 10) || 626),
+      side: newCamSide,
+      streamUrl: newCamUrl.trim(),
+      featured: newCamSide === 'myto',
+      enabled: true,
+      sortOrder: newCamSide === 'myto' ? 5 : (snapshot.webcams.length + 1) * 10,
+    };
+    await persistSnapshot({ ...snapshot, webcams: [...snapshot.webcams, cam] });
+    setNewCamNameSk('');
+    setNewCamNameEn('');
+    setNewCamUrl('');
+  };
+
+  const exportNewsletterCsv = () => {
+    const header = ['EMAIL', 'LOCALE', 'TOPICS', 'CONSENT_AT', 'STATUS', 'CREATED_AT'];
+    const rows = subscribers.map((s) => [
+      csvEscape(s.email),
+      csvEscape(s.locale),
+      csvEscape(s.topics),
+      csvEscape(s.consentAt),
+      csvEscape(s.status),
+      csvEscape(s.createdAt),
+    ]);
+    const csv = '\uFEFF' + [header.join(';'), ...rows.map((r) => r.join(';'))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `myto-zije-newsletter-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const navTabs: Array<{ id: Tab; label: string; icon: React.ReactNode }> = [
     { id: 'events', label: `Podujatia (${snapshot.events.length})`, icon: <CalendarDays className="h-4 w-4" aria-hidden="true" /> },
     { id: 'registrations', label: `Registrácie (${registrations.length})`, icon: <Users className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'newsletter', label: `Newsletter (${subscribers.length})`, icon: <Mail className="h-4 w-4" aria-hidden="true" /> },
     { id: 'listings', label: `Prevádzky (${snapshot.listings.length})`, icon: <Store className="h-4 w-4" aria-hidden="true" /> },
     { id: 'news', label: `Aktuality (${snapshot.news.length})`, icon: <Newspaper className="h-4 w-4" aria-hidden="true" /> },
     { id: 'media', label: `Galéria & R2 (${snapshot.media.length})`, icon: <ImageIcon className="h-4 w-4" aria-hidden="true" /> },
-    { id: 'webcams', label: 'Webkamery', icon: <Video className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'webcams', label: `Webkamery (${snapshot.webcams.length})`, icon: <Video className="h-4 w-4" aria-hidden="true" /> },
     { id: 'settings', label: 'Nastavenia & OZ', icon: <Settings className="h-4 w-4" aria-hidden="true" /> },
   ];
 
@@ -1024,35 +1099,146 @@ export function AdminDashboard() {
         </div>
       )}
 
+      {/* NEWSLETTER */}
+      {tab === 'newsletter' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-xl font-bold text-pine-950">Odberatelia newslettera</h2>
+              <p className="text-xs text-muted-600">CSV export je priamo kompatibilný s importom do Brevo (EU) a Excelu.</p>
+            </div>
+            <button
+              type="button"
+              onClick={exportNewsletterCsv}
+              disabled={subscribers.length === 0}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-pine-950 px-5 py-2 text-sm font-semibold text-lime-brand hover:bg-olive-800 disabled:opacity-50"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Export CSV (Brevo / Excel)</span>
+            </button>
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+            {subscribers.length === 0 ? (
+              <p className="p-6 text-sm text-muted-600">Zatiaľ neboli evidovaní žiadni odberatelia newslettera.</p>
+            ) : (
+              <table className="w-full min-w-[600px] text-left text-sm">
+                <thead className="border-b border-stone-200 bg-stone-100 text-xs uppercase tracking-wide text-muted-600">
+                  <tr>
+                    <th className="px-4 py-3">E-mail</th>
+                    <th className="px-4 py-3">Jazyk</th>
+                    <th className="px-4 py-3">Témy</th>
+                    <th className="px-4 py-3">Súhlas</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-200">
+                  {subscribers.map((s) => (
+                    <tr key={String(s.id)}>
+                      <td className="px-4 py-3 font-medium text-pine-950">{s.email}</td>
+                      <td className="px-4 py-3 uppercase">{s.locale}</td>
+                      <td className="px-4 py-3 text-muted-600">{s.topics || '—'}</td>
+                      <td className="px-4 py-3 font-mono text-xs text-muted-600">{(s.consentAt || s.createdAt).slice(0, 10)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* WEBCAMS */}
       {tab === 'webcams' && (
-        <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
-          <ul className="divide-y divide-stone-200">
-            {snapshot.webcams.map((cam) => (
-              <li key={cam.slug} className="flex items-center justify-between gap-3 p-4">
-                <div>
-                  <p className="font-display font-bold text-pine-950">{cam.name.sk}</p>
-                  <p className="font-mono text-xs text-muted-600">{cam.elevationM} m · {cam.side}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    void persistSnapshot({
-                      ...snapshot,
-                      webcams: snapshot.webcams.map((c) =>
-                        c.slug === cam.slug ? { ...c, enabled: !c.enabled } : c,
-                      ),
-                    })
-                  }
-                  className={`inline-flex min-h-10 cursor-pointer items-center rounded-full px-4 text-xs font-bold ${
-                    cam.enabled ? 'bg-lime-brand text-pine-950' : 'border border-stone-300 text-muted-600'
-                  }`}
-                >
-                  {cam.enabled ? 'Aktívna' : 'Skrytá'}
-                </button>
-              </li>
-            ))}
-          </ul>
+        <div className="space-y-6">
+          <section className="rounded-2xl border border-stone-200 bg-white p-5">
+            <h2 className="mb-1 font-display text-lg font-bold text-pine-950">Pridať webkameru</h2>
+            <p className="mb-4 text-xs text-muted-600">
+              Vhodné na doplnenie obecnej kamery z Mýta pod Ďumbierom alebo ďalšej kamery zo svahu (.m3u8 HLS, tsslive.eu embed alebo externý odkaz).
+            </p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <input
+                type="text"
+                aria-label="Názov kamery v slovenčine"
+                value={newCamNameSk}
+                onChange={(e) => setNewCamNameSk(e.target.value)}
+                placeholder="Názov (SK), napr. Obec Mýto"
+                className="rounded-xl border border-stone-300 bg-snow-50 px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                aria-label="Camera name in English"
+                value={newCamNameEn}
+                onChange={(e) => setNewCamNameEn(e.target.value)}
+                placeholder="Name (EN)"
+                className="rounded-xl border border-stone-300 bg-snow-50 px-3 py-2 text-sm"
+              />
+              <input
+                type="number"
+                aria-label="Nadmorská výška v metroch"
+                value={newCamElevation}
+                onChange={(e) => setNewCamElevation(e.target.value)}
+                placeholder="626"
+                className="rounded-xl border border-stone-300 bg-snow-50 px-3 py-2 text-sm"
+              />
+              <select
+                aria-label="Skupina / lokalita kamery"
+                value={newCamSide}
+                onChange={(e) => setNewCamSide(e.target.value as WebcamSide)}
+                className="rounded-xl border border-stone-300 bg-snow-50 px-3 py-2 text-sm"
+              >
+                <option value="myto">Mýto pod Ďumbierom (hlavná)</option>
+                <option value="south">Južná strana Chopku</option>
+                <option value="summit">Chopok & hrebeň</option>
+                <option value="north">Sever Jasná</option>
+              </select>
+            </div>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+              <input
+                type="url"
+                aria-label="URL streamu alebo embedu kamery"
+                value={newCamUrl}
+                onChange={(e) => setNewCamUrl(e.target.value)}
+                placeholder="https://... (.m3u8, embed alebo stránka kamery)"
+                className="flex-1 rounded-xl border border-stone-300 bg-snow-50 px-3 py-2 text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => void addWebcam()}
+                className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-lime-brand px-5 py-2 text-sm font-bold text-pine-950 hover:bg-lime-hover"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                <span>Pridať kameru</span>
+              </button>
+            </div>
+          </section>
+
+          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+            <ul className="divide-y divide-stone-200">
+              {snapshot.webcams.map((cam) => (
+                <li key={cam.slug} className="flex items-center justify-between gap-3 p-4">
+                  <div>
+                    <p className="font-display font-bold text-pine-950">{cam.name.sk}</p>
+                    <p className="font-mono text-xs text-muted-600">{cam.elevationM} m · {cam.side}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void persistSnapshot({
+                        ...snapshot,
+                        webcams: snapshot.webcams.map((c) =>
+                          c.slug === cam.slug ? { ...c, enabled: !c.enabled } : c,
+                        ),
+                      })
+                    }
+                    className={`inline-flex min-h-10 cursor-pointer items-center rounded-full px-4 text-xs font-bold ${
+                      cam.enabled ? 'bg-lime-brand text-pine-950' : 'border border-stone-300 text-muted-600'
+                    }`}
+                  >
+                    {cam.enabled ? 'Aktívna' : 'Skrytá'}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
 

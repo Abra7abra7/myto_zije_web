@@ -520,6 +520,8 @@ export const SEED_NEWS: NewsItem[] = [
 ];
 
 export const SEED_WEBCAMS: WebcamItem[] = [
+  { slug: 'myto-ski-horna-stanica', name: { sk: 'MÝTO SKI & BIKE — Horná stanica lanovky', en: 'MÝTO SKI & BIKE — Upper Lift Station' }, elevationM: 898, side: 'myto', streamUrl: 'https://app.tsslive.eu/embed/969bb551-9f3d-4719-8c66-5a5a6773db78', featured: true, enabled: true, sortOrder: 1 },
+  { slug: 'myto-ski-svah-dolna', name: { sk: 'MÝTO SKI & BIKE — Zjazdovka / Dolná stanica', en: 'MÝTO SKI & BIKE — Ski Slope / Base Station' }, elevationM: 598, side: 'myto', streamUrl: 'https://www.kopeczabavy.sk/sk/live-kamera', featured: true, enabled: true, sortOrder: 2 },
   { slug: 'krupova', name: { sk: 'Krupová', en: 'Krupová' }, elevationM: 1084, side: 'south', streamUrl: 'https://stream.profi-net.sk/tmr/STREAM39.stream/playlist.m3u8', featured: true, enabled: true, sortOrder: 10 },
   { slug: 'srdiecko', name: { sk: 'Srdiečko', en: 'Srdiečko' }, elevationM: 1210, side: 'south', streamUrl: 'https://stream.profi-net.sk/tmr/STREAM22.stream/playlist.m3u8', featured: true, enabled: true, sortOrder: 20 },
   { slug: 'kosodrevina', name: { sk: 'Kosodrevina', en: 'Kosodrevina' }, elevationM: 1488, side: 'south', streamUrl: 'https://stream.profi-net.sk/tmr/STREAM21.stream/playlist.m3u8', featured: true, enabled: true, sortOrder: 30 },

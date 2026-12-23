@@ -16,6 +16,7 @@ import { formatEventDate, formatShortDate } from '@/lib/format';
 import { InfoStrip } from '@/components/InfoStrip';
 import { EventsCalendar } from '@/components/EventsCalendar';
 import { FaqSection } from '@/components/FaqSection';
+import { NewsletterSignup } from '@/components/NewsletterSignup';
 import type { Locale } from '@/content/types';
 
 interface HomeViewProps {
@@ -66,12 +67,12 @@ export function HomeView({ locale }: HomeViewProps) {
       href: ROUTES.webcams[locale],
       icon: Video,
       image: '/images/hero-myto.webp',
-      title: locale === 'sk' ? 'Webkamery Jasná' : 'Jasná Webcams',
+      title: locale === 'sk' ? 'Webkamery Mýto & Jasná' : 'Mýto & Jasná Webcams',
       desc:
         locale === 'sk'
-          ? 'Aktuálny pohľad na Krupovú, Srdiečko, Kosodrevinu a vrchol Chopku.'
-          : 'Live views from Krupová, Srdiečko, Kosodrevina and Chopok summit.',
-      count: locale === 'sk' ? '17 streamov' : '17 streams',
+          ? 'Pohľad zo svahu MÝTO SKI & BIKE, Krupová, Srdiečko, Kosodrevina a Chopok.'
+          : 'MÝTO SKI & BIKE slopes plus Krupová, Srdiečko, Kosodrevina and Chopok.',
+      count: locale === 'sk' ? '19 kamier' : '19 cameras',
     },
   ];
 
@@ -362,6 +363,9 @@ export function HomeView({ locale }: HomeViewProps) {
           </div>
         </div>
       </section>
+
+      {/* Newsletter */}
+      <NewsletterSignup locale={locale} />
 
       {/* GEO FAQ Section */}
       <FaqSection

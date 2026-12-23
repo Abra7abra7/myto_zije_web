@@ -74,7 +74,7 @@ export interface MediaItem {
   sortOrder: number;
 }
 
-export type WebcamSide = 'south' | 'summit' | 'north';
+export type WebcamSide = 'myto' | 'south' | 'summit' | 'north';
 
 export interface WebcamItem {
   slug: string;

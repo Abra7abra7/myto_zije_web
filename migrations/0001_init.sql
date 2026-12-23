@@ -109,7 +109,18 @@ CREATE TABLE IF NOT EXISTS site_settings (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE NOT NULL,
+  locale TEXT NOT NULL DEFAULT 'sk',
+  topics TEXT,
+  consent_at TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_events_status_start ON events(status, start_at);
 CREATE INDEX IF NOT EXISTS idx_listings_type_status ON listings(type, status, sort_order);
 CREATE INDEX IF NOT EXISTS idx_news_status_published ON news_items(status, published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_registrations_event ON event_registrations(event_id);
+CREATE INDEX IF NOT EXISTS idx_newsletter_status ON newsletter_subscribers(status);

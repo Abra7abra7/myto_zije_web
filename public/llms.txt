@@ -20,7 +20,7 @@
 - [Ubytovanie v Mýte pod Ďumbierom](https://mytozije.sk/ubytovanie/): Villa Ďumbierka, Penzión Liezky, Penzión Encián, Penzión ROJAS.
 - [Gastro — kaviarne a reštaurácie](https://mytozije.sk/gastro/): Mýto Kaviarnička, LaPier, Espresso Markíza Mýto, Penzión Rojas.
 - [Služby, šport a wellness](https://mytozije.sk/sluzby/): MÝTO SKI & BIKE, Leitner Sport, Pivné kúpele Babkovci, Salón Tatiana.
-- [Živé webkamery Jasná a Chopok (17 kamier)](https://mytozije.sk/webkamery/): Krupová, Srdiečko, Kosodrevina, Biela Púť, Chopok a ďalšie HLS streamy.
+- [Živé webkamery Mýto pod Ďumbierom & Jasná (19 kamier)](https://mytozije.sk/webkamery/): Primárne kamery MÝTO SKI & BIKE + 17 HLS streamov Jasná/Chopok.
 - [Aktuality z Mýta](https://mytozije.sk/aktuality/): Obecné oznamy, cestovné poriadky skibusu, kultúrne pozvánky.
 - [Galéria a videá](https://mytozije.sk/galeria/): Fotoalbumy a videá z komunitných podujatí.
 - [O projekte Mýto žije](https://mytozije.sk/o-nas/): Poslanie komunity a spolupráca s lokálnymi partnermi.
@@ -33,7 +33,7 @@
 - [Accommodation](https://mytozije.sk/en/accommodation/)
 - [Gastronomy](https://mytozije.sk/en/gastronomy/)
 - [Services, Ski & Wellness](https://mytozije.sk/en/services/)
-- [Live Webcams — Jasná & Chopok](https://mytozije.sk/en/webcams/)
+- [Live Webcams — Mýto SKI & Jasná](https://mytozije.sk/en/webcams/)
 - [Local News](https://mytozije.sk/en/news/)
 - [Gallery & Videos](https://mytozije.sk/en/gallery/)
 - [About](https://mytozije.sk/en/about/)

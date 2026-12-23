@@ -85,6 +85,12 @@ export function PrivacyView({ locale }: PrivacyViewProps) {
                 ? 'meno, priezvisko, e-mail a prípadná poznámka — výhradne na organizáciu konkrétneho podujatia a informovanie účastníkov (max. 6 mesiacov po skončení podujatia).'
                 : 'first name, last name, email and optional note — solely to organise the event and notify attendees (deleted within 6 months after the event).'}
             </li>
+            <li>
+              <strong>{locale === 'sk' ? 'Newsletter (dobrovoľný odber):' : 'Newsletter (optional):'}</strong>{' '}
+              {locale === 'sk'
+                ? 'e-mailová adresa, jazyk, zvolené témy a čas udelenia súhlasu — na zasielanie noviniek z Mýta cez Brevo (EÚ). Odhlásiť sa môžete kedykoľvek jedným kliknutím v pätičke každého e-mailu.'
+                : 'email address, preferred language, selected topics and consent timestamp — used to send Mýto Lives updates via Brevo (EU). Unsubscribe anytime with one click in every email.'}
+            </li>
           </ul>
         </section>
 

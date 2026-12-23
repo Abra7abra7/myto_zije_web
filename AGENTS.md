@@ -27,12 +27,12 @@ After **every** change to application code, content, routes, design tokens, asse
   2. Accommodation (`Ubytovanie` / `Accommodation`) — 4 initial partner listings (Villa Ďumbierka, Penzión Liezky, Penzión Encián, Penzión ROJAS).
   3. Gastronomy (`Gastro` / `Gastronomy`) — 4 initial listings (Mýto Kaviarnička, LaPier + Fjällräven concept store, Espresso Markíza Mýto, Penzión Rojas – Reštaurácia).
   4. Services (`Služby` / `Services`) — 4 initial listings (MÝTO SKI & BIKE, Leitner Sport, Pivné kúpele Babkovci, Salón Tatiana).
-  5. Live Webcams (`Webkamery` / `Webcams`) — 17 HLS `.m3u8` streams (`stream.profi-net.sk/tmr/...`) with side filter (*South / Summit / North*) and click-to-load `hls.js` + native Safari HLS support.
+  5. Live Webcams (`Webkamery` / `Webcams`) — **19 cameras** led by primary MÝTO SKI & BIKE slope cameras (`side: 'myto'`, `tsslive.eu` click-to-load iframe + official `kopeczabavy.sk` feed) + 17 HLS `.m3u8` streams (`stream.profi-net.sk/tmr/...`) with side filter (*Mýto / South / Summit / North*) and coming-soon callout for the village camera.
   6. News (`Aktuality` / `News`) — curated clean articles + optional sanitized sync from `mytopoddumbierom.sk` WP REST API in `/admin`.
   7. Gallery & Videos (`Galéria` / `Gallery`) — photo album showcase + 2 videos with `poster` attributes (client will upload final real photos/videos via `/admin`).
   8. Weather & Slovak Name Days — 3-day forecast (Open-Meteo via `/api/weather` with edge cache + client fallback) and local offline SK namedays table (366 days, zero external calls).
-  9. Contact form (`/api/contact` → Brevo EU API) with `mailto:` fallback for local preview.
-  10. Self-Admin CMS (`/admin/`, `noindex`) backed by Cloudflare D1 (SQLite) + R2 (media) + Cloudflare Access.
+  9. Contact form (`/api/contact` → Brevo EU API) & GDPR Newsletter (`/api/newsletter` → D1 + Brevo EU Double Opt-in / Contact sync) with local preview fallback.
+  10. Self-Admin CMS (`/admin/`, `noindex`) backed by Cloudflare D1 (SQLite) + R2 (media) + Cloudflare Access (incl. `newsletter` & `webcams` add forms).
 
 ## 3. Brand System, Tokens & Browser Policy
 - **Archetype:** *Modern Alpine Community* — warm, energetic, mountain-authentic, editorial readability.
@@ -59,7 +59,7 @@ After **every** change to application code, content, routes, design tokens, asse
 - **Cloudflare Infrastructure:**
   - Account ID: `ff00597494cd9f2b2347c45a18b823ff`
   - Pages Project: `myto-zije-web` (build `npm run build`, output `out`, `NODE_VERSION=22`)
-  - D1 Database (`DB`, EU `weur`): `mytozije-db` (`65741589-9b6a-4b9d-9d58-f28be9273232`) — seeded (4 events, 12 listings with unique `penzion-rojas-restauracia` gastro slug, 6 news items, 7 media items, 17 webcams, 1 `public_settings` row).
+  - D1 Database (`DB`, EU `weur`): `mytozije-db` (`65741589-9b6a-4b9d-9d58-f28be9273232`) — seeded (4 events, 12 listings with unique `penzion-rojas-restauracia` gastro slug, 6 news items, 7 media items, 19 webcams incl. 2 `myto`, `newsletter_subscribers` table, 1 `public_settings` row).
   - R2 Bucket (`MEDIA`, EU jurisdiction `eu`): `mytozije-media` — serves uploads & migrated legacy MP4 videos via same-origin `/api/media/[[path]]` with HTTP `Range` (`206`) streaming.
   - Pending production step: enable **Cloudflare Zero Trust Access** on `/admin/*` & `/api/admin/*`, add `BREVO_API_KEY` + `MAIL_FROM` + `MAIL_TO` secrets, and attach `mytozije.sk` while **preserving WebHouse.sk `MX` (`mx1..mx6.webhouse.sk`), `SPF`, `DKIM`, `DMARC`** records.
   - **Client Ownership & Zero Vendor Lock-in Policy:** Current Cloudflare Pages (`myto-zije-web.pages.dev`), D1 (`mytozije-db`), and R2 (`mytozije-media`) on contractor account `ff00597494cd9f2b2347c45a18b823ff` are **temporary staging only**. Production must be provisioned on **client-owned** Cloudflare, GitHub (via repository transfer), Brevo EU, and WebHouse DNS accounts; contractor joins the client's Cloudflare only temporarily as `Member` for setup, then access is revoked and the contractor's staging deployment is deleted once the Handover Protocol is signed.
@@ -80,7 +80,7 @@ After **every** change to application code, content, routes, design tokens, asse
 
 ## 5. EU/GDPR, Security, SEO & GEO / AI Agent Standards
 - **GDPR / Privacy:** Zero tracking/marketing cookies, zero Google Analytics / Meta Pixel / reCAPTCHA, local bundled fonts, click-to-load OpenStreetMap, click-to-load HLS webcams, `CookieBanner` storing only acknowledgment in `localStorage`.
-- **Security Headers (`public/_headers`):** HSTS, CSP (`'self'`, `stream.profi-net.sk`, `api.open-meteo.com`, `*.openstreetmap.org`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, immutable caching for `/_next/static/*` & `/images/*`.
+- **Security Headers (`public/_headers`):** HSTS, CSP (`'self'`, `stream.profi-net.sk`, `api.open-meteo.com`, `*.openstreetmap.org`, `app.tsslive.eu`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, immutable caching for `/_next/static/*` & `/images/*`.
 - **SEO & GEO / AI Agent Experience (AX):**
   - Connected `@graph` JSON-LD with persistent `@id` (`#organization`, `#website`, `#place`, `#webpage`, `#breadcrumb`, `#faq`, `Event`, `LodgingBusiness`, `FoodEstablishment`, `LocalBusiness`, `VideoObject`).
   - `/llms.txt`, `/llms-full.txt`, `/sk.md`, `/en.md` with `Content-Type: text/markdown; charset=utf-8`.
@@ -92,8 +92,8 @@ After **every** change to application code, content, routes, design tokens, asse
 ## 6. Key Files & Asset Inventory
 - `public/images/`: `hero-myto.webp` (159 KB), `events-community.webp` (90 KB), `accommodation-tatras.webp` (129 KB), `gastro-coffee.webp` (79 KB), `services-ski-bike.webp` (145 KB), `og-preview.jpg` (152 KB), `logo-original.png` (19 KB, JSON-LD), `logo-nav.png` (3 KB, 2× retina header/footer), `logo.svg` (all images `< 160 KB`).
 - `public/`: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `_headers`, `_redirects`, `llms.txt`, `llms-full.txt`, `sk.md`, `en.md`, `.well-known/security.txt`.
-- `migrations/`: `0001_init.sql`, `0002_seed.sql`, `0003_p0_fixes.sql`.
-- `functions/`: `_lib/cms.ts`, `_middleware.ts` (dynamic D1 `/llms-full.txt` + `Accept: text/markdown`), `tsconfig.json`, `api/{contact.ts,weather.ts,news-sync.ts,events/register.ts,cms/public.ts,media/[[path]].ts,admin/{content.ts,registrations.ts,upload.ts}}`.
+- `migrations/`: `0001_init.sql`, `0002_seed.sql`, `0003_p0_fixes.sql`, `0004_newsletter_and_myto_cams.sql`.
+- `functions/`: `_lib/cms.ts`, `_middleware.ts` (dynamic D1 `/llms-full.txt` + `Accept: text/markdown`), `tsconfig.json`, `api/{contact.ts,newsletter.ts,weather.ts,news-sync.ts,events/register.ts,cms/public.ts,media/[[path]].ts,admin/{content.ts,registrations.ts,newsletter.ts,upload.ts}}`.
 - `src/content/`: `types.ts`, `site.ts`, `seed.ts`.
 - `src/lib/`: `namedays.ts`, `seo.ts`, `cms-client.ts`, `format.ts`.
 - `src/components/`: `SiteHeader`, `SiteFooter`, `InfoStrip`, `EventsCalendar`, `EventRegistrationForm`, `ContactForm`, `WebcamGrid`, `ClickToLoadMap`, `CookieBanner`, `JsonLd`, `Breadcrumbs`, `FaqSection`, `AdminDashboard`, plus `src/components/pages/*View.tsx`.
@@ -116,6 +116,7 @@ python3 /Users/abra/.gemini/config/skills/web-project-delivery/scripts/qa_check.
 - `2026-12-23` — Pushed to GitHub (`Abra7abra7/myto_zije_web`), provisioned Cloudflare D1 `mytozije-db` (`weur`) + R2 `mytozije-media` (`eu`) + Pages project `myto-zije-web.pages.dev`, fixed `wrangler.jsonc` D1 UUID & R2 `jurisdiction: "eu"` and `_redirects` splat order. Verified live: HTTP/2, Brotli, all 6 security headers, `/api/weather` (79 ms), `/api/cms/public` (D1 live, 123 ms), `Accept: text/markdown`, 301 `/eventy` → `/podujatia/`, real HTTP 404. Live `squirrelscan`: **96/100 pre-adjustment (`86/100 B` on `.pages.dev`)**, **10,058 passed**, **4 preview errors** vs. old `mytozije.sk` **37/100 (F), 339 errors (59 pages)**. Uploaded full audit report, raw `.txt` archive, and client handover/sales manual to Google Drive.
 - `2026-12-23` — Created Google Drive folder `05_Odovzdanie_Pravo_a_Rozvoj/`, uploaded `01_Strategia_Rastu_SEO_GEO_a_Plan_Pokracovania_Myto_Zije` and `02_Odovzdanie_Infrastruktury_Pravna_Ochrana_Zhotovitela_a_Protokol`, moved the client handover/sales manual into `05_`, updated the Google Sheet tracker (`A1:G22`), and documented the Zero Vendor Lock-in client ownership handover policy in Section 4.
 - `2026-12-23` — Completed all P0 pre-launch technical items: added shared `functions/_lib/cms.ts` with atomic D1 batch upsert CRUD (preserving `event_registrations` FKs) and dynamic D1 `/llms-full.txt` rendering in `_middleware.ts`; added same-origin R2 Range-streaming proxy `/api/media/[[path]].ts`; upgraded `/api/admin/upload.ts` (image 15 MB / MP4 80 MB + allow-listed import using `FixedLengthStream`); fixed duplicate gastro slug (`penzion-rojas-restauracia`) in seed, migrations (`0002_seed.sql`, `0003_p0_fixes.sql`), redirects & `llms-full.txt`; tightened CSP `media-src`; upgraded `AdminDashboard.tsx` (`media` R2 tab, event archive toggle, upload buttons, `legalRegNo`, news refresh & D1 error handling) and live `PrivacyView.tsx` OZ details.
+- `2026-12-23` — Added primary MÝTO SKI & BIKE webcams (`side: 'myto'`, 19 cameras total, `tsslive.eu` click-to-load iframe + CSP `frame-src` + coming-soon village camera callout + Admin add-webcam form); built GDPR newsletter (`/api/newsletter`, `/api/admin/newsletter`, `NewsletterSignup.tsx`, D1 `newsletter_subscribers` migration `0004_newsletter_and_myto_cams.sql`, Brevo EU Double Opt-in support, Admin CSV tab, Privacy policy bullet); fixed `buildMetadata()` truncation artifacts in `src/lib/seo.ts`; uploaded Drive doc `03_OZ_Postup_Monetizacia_Turisticka_Agentura_Brevo_a_Newsletter_Myto_Zije` into `05_` and updated Tracker rows `6.8–6.10`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -75,7 +75,7 @@ export interface MediaItem {
   sortOrder: number;
 }
 
-export type WebcamSide = 'south' | 'summit' | 'north';
+export type WebcamSide = 'myto' | 'south' | 'summit' | 'north';
 
 export interface WebcamItem {
   slug: string;
@@ -280,7 +280,7 @@ export async function fetchCmsFromD1(
   const webcams: WebcamItem[] = (webcamsRes.results ?? []).map((r) => {
     const sideRaw = String(r.side ?? 'south');
     const side: WebcamSide =
-      sideRaw === 'summit' || sideRaw === 'north' ? sideRaw : 'south';
+      sideRaw === 'myto' || sideRaw === 'summit' || sideRaw === 'north' ? sideRaw : 'south';
     return {
       slug: String(r.slug ?? ''),
       name: { sk: String(r.name_sk ?? ''), en: String(r.name_en ?? r.name_sk ?? '') },
@@ -568,7 +568,7 @@ export async function persistCmsToD1(
       if (!slug || !nameSk || !streamUrl) continue;
       keptSlugs.push(slug);
       const side: WebcamSide =
-        cam.side === 'summit' || cam.side === 'north' ? cam.side : 'south';
+        cam.side === 'myto' || cam.side === 'summit' || cam.side === 'north' ? cam.side : 'south';
 
       stmts.push(
         db
@@ -693,7 +693,7 @@ export function renderLlmsFullMarkdown(snapshot: CmsSnapshot, baseUrl = 'https:/
   }
 
   const enabledCams = snapshot.webcams.filter((c) => c.enabled);
-  lines.push('', `## 7. Živé webkamery Jasná a Chopok (${enabledCams.length} kamier)`);
+  lines.push('', `## 7. Živé webkamery — Mýto pod Ďumbierom, Jasná a Chopok (${enabledCams.length} kamier)`);
   const renderCamGroup = (label: string, side: WebcamSide) => {
     const group = enabledCams.filter((c) => c.side === side);
     if (group.length === 0) return;
@@ -702,6 +702,7 @@ export function renderLlmsFullMarkdown(snapshot: CmsSnapshot, baseUrl = 'https:/
       lines.push(`- ${cam.name.sk} – ${cam.elevationM} m n. m.`);
     }
   };
+  renderCamGroup('Mýto pod Ďumbierom — obec & MÝTO SKI & BIKE (hlavné)', 'myto');
   renderCamGroup('Južná strana Chopku (najbližšie k Mýtu pod Ďumbierom)', 'south');
   renderCamGroup('Vrchol Chopok & hrebeň', 'summit');
   renderCamGroup('Severná strana Jasnej', 'north');
