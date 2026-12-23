@@ -54,7 +54,14 @@ After **every** change to application code, content, routes, design tokens, asse
 
 ## 4. Technical Stack, URL Map & Deployment
 - **Stack:** Next.js `16.5.3` (App Router, Turbopack, static export `output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`), React `19.3.1`, TypeScript `strict: true` (zero `any`), Tailwind CSS `4.3.5`, `react-hook-form`, `zod`, `hls.js`.
-- **Deployment Target:** **Cloudflare Pages (EU)** directly from GitHub (`main` branch → build `npm run build`, output `out`). Bindings in `wrangler.jsonc`: D1 `DB` (`mytozije-db`), R2 `MEDIA` (`mytozije-media`). Preserve WebHouse.sk `MX`, `SPF`, `DKIM`, `DMARC` DNS records when switching nameservers.
+- **GitHub Repository:** `https://github.com/Abra7abra7/myto_zije_web` (`main` branch, auto-deploys to Cloudflare Pages)
+- **Live Test / Preview URL:** `https://myto-zije-web.pages.dev/` (deployed via GitHub CI/CD, HTTP/2, Brotli, EU D1 + R2)
+- **Cloudflare Infrastructure:**
+  - Account ID: `ff00597494cd9f2b2347c45a18b823ff`
+  - Pages Project: `myto-zije-web` (build `npm run build`, output `out`, `NODE_VERSION=22`)
+  - D1 Database (`DB`, EU `weur`): `mytozije-db` (`65741589-9b6a-4b9d-9d58-f28be9273232`) — seeded (4 events, 11 listings, 17 webcams, 2 media; note: `penzion-rojas` shares slug across accommodation/gastro, use distinct slug `penzion-rojas-restauracia` in future migration)
+  - R2 Bucket (`MEDIA`, EU jurisdiction `eu`): `mytozije-media`
+  - Pending production step: enable **Cloudflare Zero Trust Access** on `/admin/*` & `/api/admin/*`, add `BREVO_API_KEY` + `MAIL_FROM` + `MAIL_TO` secrets, and attach `mytozije.sk` while **preserving WebHouse.sk `MX` (`mx1..mx6.webhouse.sk`), `SPF`, `DKIM`, `DMARC`** records.
 - **Routes (SK / EN):**
   - `/` ↔ `/en/`
   - `/podujatia/` ↔ `/en/events/` (+ `[slug]/`)
@@ -105,3 +112,22 @@ python3 /Users/abra/.gemini/config/skills/web-project-delivery/scripts/qa_check.
 - `2026-12-23` — Initialized `AGENTS.md` and `.agents/rules/keep-agents-md-updated.md` following Phase 0 audit (old site `37/100 F`) and Phase 1 Google Drive setup.
 - `2026-12-23` — Built complete Next.js 16.5.3 + React 19.3.1 + Tailwind CSS v4.3.5 bilingual (`SK / EN`) portal with 71 static routes, all preserved features, `/admin/` self-admin CMS backed by Cloudflare D1 + R2 + Access, full GEO/AI agent layer (`/llms.txt`, `/llms-full.txt`, `/sk.md`, `/en.md`, `Accept: text/markdown` middleware, `@graph` JSON-LD with persistent `@id` + `FAQPage` + `NewsArticle` + `Event` + `LodgingBusiness` + `FoodEstablishment` + `LocalBusiness` + `VideoObject`), and 301 legacy redirects.
 - `2026-12-23` — QA pass (`squirrelscan` surface audit, 68 pages): **96/100 pre-adjustment (86/100 B on localhost)** — Mobile `100`, Trust `100`, Accessibility `99`, Structured Data `98`, Security `98`, On-page SEO `97`, Images & Media `96`, Reliability `96`, Links `93`; added `logo-nav.png` (3 KB), fixed accessible names, `NewsArticle` schema, author byline, unique anchor texts, and `/admin/` form labels. `typecheck` 0 errors, `lint` 0 errors/warnings, `build` 71/71 static pages, clean Git commit `main`.
+- `2026-12-23` — Pushed to GitHub (`Abra7abra7/myto_zije_web`), provisioned Cloudflare D1 `mytozije-db` (`weur`) + R2 `mytozije-media` (`eu`) + Pages project `myto-zije-web.pages.dev`, fixed `wrangler.jsonc` D1 UUID & R2 `jurisdiction: "eu"` and `_redirects` splat order. Verified live: HTTP/2, Brotli, all 6 security headers, `/api/weather` (79 ms), `/api/cms/public` (D1 live, 123 ms), `Accept: text/markdown`, 301 `/eventy` → `/podujatia/`, real HTTP 404. Live `squirrelscan`: **96/100 pre-adjustment (`86/100 B` on `.pages.dev`)**, **10,058 passed**, **4 preview errors** vs. old `mytozije.sk` **37/100 (F), 339 errors (59 pages)**. Uploaded full audit report, raw `.txt` archive, and client handover/sales manual to Google Drive.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
