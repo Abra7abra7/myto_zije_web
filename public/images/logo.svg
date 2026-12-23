@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" role="img" aria-label="Mýto žije">
+  <!-- Stylized Mýto žije mountain mark (draft SVG inspired by original header.png) -->
+  <g transform="translate(8,8)">
+    <!-- Small lime peak -->
+    <path d="M0 64 L16 39 C19 34 25 34 28 39 L44 64 Z" fill="#CCDB00"/>
+    <!-- Stylized geometric M mountain ridge -->
+    <path d="M27 26 C31 12 43 4 53 4 C60 4 65 9 70 19 L82 43 C84 47 89 47 91 43 L97 30 C102 20 112 20 117 30 L136 64 L110 64 L99 42 C97 39 93 39 91 42 L84 56 C78 67 65 67 59 56 L47 32 C43 24 34 24 27 26 Z" fill="#1F2411"/>
+  </g>
+  <text x="158" y="45" font-family="Gabarito, Inter, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" letter-spacing="0.02em" fill="#1F2411">MÝTO ŽIJE</text>
+  <text x="159" y="65" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.14em" fill="#5A6048">MÝTO POD ĎUMBIEROM</text>
+</svg>

@@ -1,0 +1,5 @@
+Contact: mailto:info@mytozije.sk
+Preferred-Languages: sk, en
+Canonical: https://mytozije.sk/.well-known/security.txt
+Expires: 2027-12-31T23:59:59.000Z
+Policy: https://mytozije.sk/ochrana-osobnych-udajov/

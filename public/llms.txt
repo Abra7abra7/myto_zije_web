@@ -1,0 +1,41 @@
+# Mýto žije
+
+> Oficiálny komunitný, kultúrny a turistický portál obce Mýto pod Ďumbierom (Horehronie, Nízke Tatry, Slovensko). Prináša kalendár podujatí s online registráciou, odporúčané ubytovanie, gastro, služby, 17 živých webkamier Jasná/Chopok, aktuálne počasie, slovenské meniny, galériu a aktuality v slovenčine aj angličtine.
+
+## Rýchle fakty
+- Lokalita: Mýto pod Ďumbierom, okres Brezno, Banskobystrický kraj, Slovensko (48.8536° N, 19.6331° E, 626 m n. m.)
+- Jazyky portálu: Slovenčina (`/`) a Angličtina (`/en/`)
+- Verejný kontakt: info@mytozije.sk | +421 903 035 795 | +421 917 554 499
+- Sociálne siete: [Instagram @mytozije](https://www.instagram.com/mytozije/) | [Facebook Mýto žije](https://www.facebook.com/profile.php?id=61583698633043)
+
+## Strojovo čitateľné súbory pre AI agentov
+- [Kompletná znalostná báza (SK/EN Markdown)](https://mytozije.sk/llms-full.txt)
+- [Slovenský súhrn v Markdowne](https://mytozije.sk/sk.md)
+- [English Markdown summary](https://mytozije.sk/en.md)
+- [XML Sitemap](https://mytozije.sk/sitemap.xml)
+
+## Slovenské sekcie (SK)
+- [Úvod — Mýto žije](https://mytozije.sk/): Prehľad podujatí, počasia, menín, webkamier a miestnych tipov.
+- [Podujatia a kalendár akcií](https://mytozije.sk/podujatia/): Mýtňanská Punčová míľa, Halloweensky Pochod, Mýtňanský Oktoberfest a online registrácia.
+- [Ubytovanie v Mýte pod Ďumbierom](https://mytozije.sk/ubytovanie/): Villa Ďumbierka, Penzión Liezky, Penzión Encián, Penzión ROJAS.
+- [Gastro — kaviarne a reštaurácie](https://mytozije.sk/gastro/): Mýto Kaviarnička, LaPier, Espresso Markíza Mýto, Penzión Rojas.
+- [Služby, šport a wellness](https://mytozije.sk/sluzby/): MÝTO SKI & BIKE, Leitner Sport, Pivné kúpele Babkovci, Salón Tatiana.
+- [Živé webkamery Jasná a Chopok (17 kamier)](https://mytozije.sk/webkamery/): Krupová, Srdiečko, Kosodrevina, Biela Púť, Chopok a ďalšie HLS streamy.
+- [Aktuality z Mýta](https://mytozije.sk/aktuality/): Obecné oznamy, cestovné poriadky skibusu, kultúrne pozvánky.
+- [Galéria a videá](https://mytozije.sk/galeria/): Fotoalbumy a videá z komunitných podujatí.
+- [O projekte Mýto žije](https://mytozije.sk/o-nas/): Poslanie komunity a spolupráca s lokálnymi partnermi.
+- [Kontakt](https://mytozije.sk/kontakt/): Kontaktný formulár pre tipy na akcie, pridanie prevádzky a spoluprácu.
+- [Ochrana osobných údajov](https://mytozije.sk/ochrana-osobnych-udajov/): GDPR informácie a beztrackerová politika cookies.
+
+## English sections (EN)
+- [Home — Mýto Lives](https://mytozije.sk/en/)
+- [Events & Calendar](https://mytozije.sk/en/events/)
+- [Accommodation](https://mytozije.sk/en/accommodation/)
+- [Gastronomy](https://mytozije.sk/en/gastronomy/)
+- [Services, Ski & Wellness](https://mytozije.sk/en/services/)
+- [Live Webcams — Jasná & Chopok](https://mytozije.sk/en/webcams/)
+- [Local News](https://mytozije.sk/en/news/)
+- [Gallery & Videos](https://mytozije.sk/en/gallery/)
+- [About](https://mytozije.sk/en/about/)
+- [Contact](https://mytozije.sk/en/contact/)
+- [Privacy Policy](https://mytozije.sk/en/privacy-policy/)
