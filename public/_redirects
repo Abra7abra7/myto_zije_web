@@ -15,7 +15,6 @@
 /videa/                         /galeria/#videa                               301
 /webkamery-jasna                /webkamery/                                   301
 /webkamery-jasna/               /webkamery/                                   301
-/webkamery-jasna/*              /webkamery/                                   301
 /test-kamera-stream             /webkamery/                                   301
 /test-kamera-stream/            /webkamery/                                   301
 /penzion-rojas-1                /gastro/penzion-rojas/                        301
@@ -48,3 +47,5 @@
 /chopok-freeride-zone-1-843-m-nm /webkamery/                                  301
 /chopok-zapad-2-024-m-nm        /webkamery/                                   301
 /en/about                       /en/about/                                    301
+# Splat rule last for optimal Cloudflare matching
+/webkamery-jasna/*              /webkamery/                                   301

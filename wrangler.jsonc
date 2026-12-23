@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "mytozije-db",
-      "database_id": "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+      "database_id": "65741589-9b6a-4b9d-9d58-f28be9273232"
     }
   ],
   "r2_buckets": [
